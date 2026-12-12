@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -7,191 +6,77 @@
 <title>Texturki Wampirka | Minecraft</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;background:#100b0e;color:#fff;font-family:Arial,sans-serif}
+header{background:#190d13;padding:22px;text-align:center;border-bottom:2px solid #8e1837}
+header h1{color:#e52c59;font-size:32px;margin:5px;letter-spacing:3px}
+header p{color:#c9aeb7}
+nav{text-align:center;padding:15px;background:#241018}
+nav a{color:white;text-decoration:none;margin:12px}
+nav a:hover{color:#ff4774}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#260c19,#100b0e,#441021)}
+.hero h2{font-size:34px;color:#ff4774}
+.hero p{color:#e0cbd2}
+.search{margin-top:20px;padding:14px;width:min(90%,400px);border-radius:10px;border:1px solid #a62b50;background:#21131a;color:white;font-size:16px}
+section{padding:30px 6%}
+section h2{color:#ff4774;text-align:center;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#21141b;border:1px solid #542034;border-radius:14px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#ff4774;box-shadow:0 5px 25px #a51e4933}
+.preview{height:160px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#451426,#171019)}
+.card-content{padding:18px}
+.card h3{color:#ff668b;margin-top:0}
+.card p{color:#c9b9c0;min-height:40px;font-size:14px}
+.download{display:block;background:#a51d43;color:white;text-decoration:none;text-align:center;padding:12px;border-radius:8px;font-weight:bold;margin-top:15px}
+.download:hover{background:#e52c59}
+.tag{color:#ff9ab3;font-size:12px}
+.discord-link{display:inline-block;background:#5865F2;color:white;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:bold;margin-top:20px;transition:.3s}
+.discord-link:hover{background:#4752c4;transform:scale(1.05)}
+footer{text-align:center;padding:25px;background:#190d13;color:#a9959e;border-top:1px solid #542034}
+.empty{text-align:center;color:#c9b9c0;display:none}
+
+#kreator{scroll-margin-top:20px}
+.creator-wrap{max-width:1180px;margin:auto;background:#21141b;border:1px solid #6b2440;border-radius:18px;padding:22px}
+.creator-lead{max-width:780px;margin:-12px auto 24px;text-align:center;color:#d9c4cc;line-height:1.6}
+.creator-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.creator-tabs button,.cw-btn{background:#321824;color:#fff;border:1px solid #8e3152;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.creator-tabs button.active,.cw-btn.primary{background:#a51d43}
+.creator-grid{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(300px,1.1fr);gap:18px}
+.cw-panel{background:#170f14;border:1px solid #542034;border-radius:14px;padding:17px;min-width:0}
+.cw-panel h3{color:#ff668b;margin:0 0 14px}
+.cw-panel label{display:block;color:#e8d8de;font-size:14px;margin:10px 0 6px}
+.cw-panel input,.cw-panel select{width:100%;padding:11px;border:1px solid #71304a;background:#26151e;color:white;border-radius:8px;font:inherit}
+.cw-panel input[type=file]{padding:8px}
+.cw-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cw-row>*{flex:1}
+.cw-hint{font-size:12px;color:#bfaab3;line-height:1.5}
+.cw-status{padding:10px;border-radius:8px;background:#281721;color:#f5c5d3;margin:10px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.cw-status.error{color:#ffc0c0;border:1px solid #8f3c45}
+.cw-status.ok{color:#baf0c9;border:1px solid #39784c}
+#cwCanvas{width:min(100%,360px);aspect-ratio:1;display:block;margin:12px auto;background:repeating-conic-gradient(#fff 0% 25%,#ddd 0% 50%) 50%/24px 24px;border:2px solid #8e3152;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+.cw-palette{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.cw-swatch{width:28px;height:28px;border:2px solid #fff7;border-radius:6px;cursor:pointer}
+.cw-swatch.active{outline:3px solid #ff668b;outline-offset:2px}
+.cw-library{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:15px}
+.cw-texture{background:#24151d;border:1px solid #633047;border-radius:11px;padding:10px;min-width:0}
+.cw-texture img{width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:#fff;border-radius:7px}
+.cw-texture strong{display:block;color:#ff9ab3;margin:8px 0 4px;overflow-wrap:anywhere}
+.cw-texture small{color:#c9b9c0;display:block;min-height:30px}
+.cw-texture button{width:100%;margin-top:8px}
+.cw-section{margin-top:20px}
+.cw-hidden{display:none!important}
+.cw-item-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+.cw-item{display:flex;gap:8px;align-items:center;background:#24151d;border:1px solid #542034;border-radius:8px;padding:9px;font-size:13px}
+.cw-item input{width:auto}
+
+@media(max-width:760px){
+.creator-grid{grid-template-columns:1fr}
+.creator-wrap{padding:13px}
+.cw-panel{padding:13px}
 }
-
-body {
-  margin: 0;
-  background: #100b0e;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #190d13;
-  padding: 22px;
-  text-align: center;
-  border-bottom: 2px solid #8e1837;
-}
-
-header h1 {
-  color: #e52c59;
-  font-size: 32px;
-  margin: 5px;
-  letter-spacing: 3px;
-}
-
-header p {
-  color: #c9aeb7;
-}
-
-nav {
-  text-align: center;
-  padding: 15px;
-  background: #241018;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 12px;
-}
-
-nav a:hover {
-  color: #ff4774;
-}
-
-.hero {
-  text-align: center;
-  padding: 65px 20px;
-  background: linear-gradient(135deg, #260c19, #100b0e, #441021);
-}
-
-.hero h2 {
-  font-size: 34px;
-  color: #ff4774;
-}
-
-.hero p {
-  color: #e0cbd2;
-}
-
-.search {
-  margin-top: 20px;
-  padding: 14px;
-  width: min(90%, 400px);
-  border-radius: 10px;
-  border: 1px solid #a62b50;
-  background: #21131a;
-  color: white;
-  font-size: 16px;
-}
-
-section {
-  padding: 30px 6%;
-}
-
-section h2 {
-  color: #ff4774;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
-}
-
-.card {
-  background: #21141b;
-  border: 1px solid #542034;
-  border-radius: 14px;
-  overflow: hidden;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #ff4774;
-  box-shadow: 0 5px 25px #a51e4933;
-}
-
-.preview {
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 65px;
-  background: linear-gradient(135deg, #451426, #171019);
-}
-
-.card-content {
-  padding: 18px;
-}
-
-.card h3 {
-  color: #ff668b;
-  margin-top: 0;
-}
-
-.card p {
-  color: #c9b9c0;
-  min-height: 40px;
-  font-size: 14px;
-}
-
-.download {
-  display: block;
-  background: #a51d43;
-  color: white;
-  text-decoration: none;
-  text-align: center;
-  padding: 12px;
-  border-radius: 8px;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.download:hover {
-  background: #e52c59;
-}
-
-.tag {
-  color: #ff9ab3;
-  font-size: 12px;
-}
-
-.discord-link {
-  display: inline-block;
-  background: #5865F2;
-  color: white;
-  text-decoration: none;
-  padding: 14px 28px;
-  border-radius: 10px;
-  font-weight: bold;
-  margin-top: 20px;
-  transition: 0.3s;
-}
-
-.discord-link:hover {
-  background: #4752c4;
-  transform: scale(1.05);
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #190d13;
-  color: #a9959e;
-  border-top: 1px solid #542034;
-}
-
-.empty {
-  text-align: center;
-  color: #c9b9c0;
-  display: none;
-}
-
-@media(max-width: 500px) {
-  header h1 {
-    font-size: 25px;
-  }
-
-  .hero h2 {
-    font-size: 26px;
-  }
+@media(max-width:500px){
+header h1{font-size:25px}
+.hero h2{font-size:26px}
 }
 </style>
 </head>
@@ -199,135 +84,875 @@ footer {
 <body>
 
 <header>
-  <h1>🦇 TEXTURKI WAMPIRKA</h1>
-  <p>Twoje miejsce z teksturkami Minecraft</p>
+<h1>🦇 TEXTURKI WAMPIRKA</h1>
+<p>Twoje miejsce z teksturkami Minecraft</p>
 </header>
 
 <nav>
-  <a href="#home">Główna</a>
-  <a href="#texturki">Texturki</a>
-  <a href="#kontakt">Kontakt</a>
+<a href="#home">Główna</a>
+<a href="#texturki">Texturki</a>
+<a href="#kreator">Kreator TXT</a>
+<a href="#kontakt">Kontakt</a>
 </nav>
 
 <div class="hero" id="home">
-  <h2>Witaj w moim świecie! 🩸</h2>
-  <p>Znajdź swoją wymarzoną teksturkę do Minecrafta.</p>
-  <input
-    class="search"
-    id="search"
-    type="text"
-    placeholder="🔎 Szukaj teksturki..."
-    oninput="filterTextures()"
-  >
+<h2>Witaj w moim świecie! 🩸</h2>
+<p>Znajdź swoją wymarzoną teksturkę do Minecrafta.</p>
+<input class="search" id="search" type="text"
+placeholder="🔎 Szukaj teksturki..." oninput="filterTextures()">
 </div>
 
 <section id="texturki">
-  <h2>🖤 MOJE TEXTURKI 🖤</h2>
+<h2>🖤 MOJE TEXTURKI 🖤</h2>
 
-  <div class="products" id="products">
+<div class="products" id="products">
 
-    <div class="card" data-name="sklejka dark pack">
-      <div class="preview">🌑</div>
-      <div class="card-content">
-        <span class="tag">MROCZNE</span>
-        <h3>Dark Pack</h3>
-        <p>Mroczna teksturka do Minecrafta.</p>
-        <a class="download" href="pliki/sklejka.zip" download>
-          ⬇ POBIERZ
-        </a>
-      </div>
-    </div>
+<div class="card" data-name="sklejka dark pack">
+<div class="preview">🌑</div>
+<div class="card-content">
+<span class="tag">MROCZNE</span>
+<h3>Dark Pack</h3>
+<p>Mroczna teksturka do Minecrafta.</p>
+<a class="download" href="pliki/sklejka.zip" download>⬇ POBIERZ</a>
+</div>
+</div>
 
-    <div class="card" data-name="cppvpvampixxa pink pack">
-      <div class="preview">💗</div>
-      <div class="card-content">
-        <span class="tag">AESTHETIC</span>
-        <h3>Pink Pack</h3>
-        <p>Różowa i estetyczna teksturka.</p>
-        <a class="download" href="pliki/cppvpvampixxa.zip" download>
-          ⬇ POBIERZ
-        </a>
-      </div>
-    </div>
+<div class="card" data-name="cppvpvampixxa pink pack">
+<div class="preview">💗</div>
+<div class="card-content">
+<span class="tag">AESTHETIC</span>
+<h3>Pink Pack</h3>
+<p>Różowa i estetyczna teksturka.</p>
+<a class="download" href="pliki/cppvpvampixxa.zip" download>⬇ POBIERZ</a>
+</div>
+</div>
 
-    <div class="card" data-name="collab z aiwo pvp pack">
-      <div class="preview">⚔️</div>
-      <div class="card-content">
-        <span class="tag">PVP</span>
-        <h3>PvP Pack</h3>
-        <p>Teksturka dla fanów pojedynków.</p>
-        <a class="download" href="pliki/collab z aiwo.zip" download>
-          ⬇ POBIERZ
-        </a>
-      </div>
-    </div>
+<div class="card" data-name="collab z aiwo pvp pack">
+<div class="preview">⚔️</div>
+<div class="card-content">
+<span class="tag">PVP</span>
+<h3>PvP Pack</h3>
+<p>Teksturka dla fanów pojedynków.</p>
+<a class="download" href="pliki/collab z aiwo.zip" download>⬇ POBIERZ</a>
+</div>
+</div>
 
-    <div class="card" data-name="swiateczny pack">
-      <div class="preview">🎄</div>
-      <div class="card-content">
-        <span class="tag">ŚWIĄTECZNE</span>
-        <h3>Swiateczny Pack</h3>
-        <p>Świąteczna teksturka do Minecrafta.</p>
-        <a class="download" href="pliki/swiatecznypack.zip" download>
-          ⬇ POBIERZ
-        </a>
-      </div>
-    </div>
+<div class="card" data-name="swiateczny pack">
+<div class="preview">🎄</div>
+<div class="card-content">
+<span class="tag">ŚWIĄTECZNE</span>
+<h3>Swiateczny Pack</h3>
+<p>Świąteczna teksturka do Minecrafta.</p>
+<a class="download" href="pliki/swiatecznypack.zip" download>⬇ POBIERZ</a>
+</div>
+</div>
 
-  </div>
+</div>
+<p class="empty" id="empty">Nie znaleziono teksturki.</p>
+</section>
 
-  <p class="empty" id="empty">Nie znaleziono teksturki.</p>
+<section id="kreator">
+<h2>🛠️ KREATOR TEXTUREK WAMPIRKA</h2>
+<p class="creator-lead">
+Twórz własne tekstury do Minecraft Java, wybieraj elementy paczki,
+przeglądaj prace społeczności i pobieraj gotowy resource pack ZIP.
+</p>
+
+<div class="creator-wrap">
+
+<div class="creator-tabs">
+<button class="active" type="button" data-tab="studio">🎨 Kreator</button>
+<button type="button" data-tab="community">🌐 Społeczność</button>
+<button type="button" data-tab="builder">📦 Zbuduj paczkę</button>
+</div>
+
+<div id="tab-studio">
+<div class="creator-grid">
+
+<div class="cw-panel">
+<h3>1. Wybierz element Minecrafta</h3>
+
+<label for="cwTarget">Tekstura, którą tworzysz</label>
+<select id="cwTarget">
+<option value="diamond_sword">⚔️ Miecz diamentowy</option>
+<option value="netherite_sword">🗡️ Miecz netherytowy</option>
+<option value="iron_sword">Miecz żelazny</option>
+<option value="golden_sword">Miecz złoty</option>
+<option value="wooden_sword">Miecz drewniany</option>
+<option value="trident">🔱 Trójząb</option>
+<option value="bow">🏹 Łuk</option>
+<option value="crossbow">Kusza</option>
+<option value="diamond_pickaxe">⛏️ Kilof diamentowy</option>
+<option value="diamond_axe">Siekiera diamentowa</option>
+<option value="diamond_helmet">Hełm diamentowy</option>
+<option value="diamond_chestplate">Napierśnik diamentowy</option>
+<option value="diamond_leggings">Nogawice diamentowe</option>
+<option value="diamond_boots">Buty diamentowe</option>
+<option value="apple">Jabłko</option>
+<option value="ender_pearl">Perła Endu</option>
+</select>
+
+<label for="cwName">Nazwa twojej tekstury</label>
+<input id="cwName" maxlength="45" placeholder="np. Miecz Wampirka">
+
+<label for="cwUpload">Wczytaj własny obraz PNG</label>
+<input id="cwUpload" type="file" accept="image/png">
+
+<p class="cw-hint">
+Edytor tworzy obraz PNG w rozmiarze 16×16, 32×32 lub 64×64.
+</p>
+</div>
+
+<div class="cw-panel">
+<h3>2. Edytuj teksturę</h3>
+
+<div class="cw-row">
+<div>
+<label for="cwSize">Rozdzielczość</label>
+<select id="cwSize">
+<option>16</option>
+<option selected>32</option>
+<option>64</option>
+</select>
+</div>
+<div>
+<label for="cwColor">Kolor</label>
+<input id="cwColor" type="color" value="#d83c65">
+</div>
+</div>
+
+<div class="cw-palette" id="cwPalette"></div>
+<canvas id="cwCanvas" width="32" height="32"></canvas>
+
+<div class="cw-row">
+<button class="cw-btn" type="button" id="cwBrush">🖌️ Pędzel</button>
+<button class="cw-btn" type="button" id="cwEraser">🧽 Gumka</button>
+<button class="cw-btn" type="button" id="cwClear">Wyczyść</button>
+<button class="cw-btn" type="button" id="cwUndo">Cofnij</button>
+</div>
+
+<div class="cw-row" style="margin-top:12px">
+<button class="cw-btn primary" type="button" id="cwSave">＋ Dodaj do moich tekstur</button>
+<button class="cw-btn" type="button" id="cwPng">⬇ PNG</button>
+</div>
+
+<div class="cw-status" id="cwStudioStatus">
+Wybierz przedmiot i narysuj teksturę.
+</div>
+</div>
+</div>
+
+<div class="cw-section cw-panel">
+<h3>Twoje tekstury w tej sesji</h3>
+<div class="cw-library" id="cwMine">
+<p class="cw-hint">Nie dodano jeszcze żadnej tekstury.</p>
+</div>
+</div>
+</div>
+
+<div id="tab-community" class="cw-hidden">
+<div class="cw-panel">
+<h3>🌐 Biblioteka społeczności</h3>
+<p class="cw-hint">
+Każdy może opublikować własną teksturę PNG.
+Wspólna biblioteka wymaga konfiguracji Firebase.
+</p>
+<div class="cw-row">
+<button class="cw-btn primary" type="button" id="cwPublish">☁️ Opublikuj wybraną teksturę</button>
+<button class="cw-btn" type="button" id="cwRefresh">Odśwież bibliotekę</button>
+</div>
+<div class="cw-status" id="cwCommunityStatus">
+Biblioteka czeka na konfigurację Firebase.
+</div>
+<div class="cw-library" id="cwCommunityList">
+<p class="cw-hint">Po skonfigurowaniu Firebase pojawią się tu publiczne tekstury.</p>
+</div>
+</div>
+</div>
+
+<div id="tab-builder" class="cw-hidden">
+<div class="creator-grid">
+<div class="cw-panel">
+<h3>📦 Ustawienia paczki</h3>
+
+<label for="cwPackName">Nazwa paczki</label>
+<input id="cwPackName" maxlength="40" value="Texturki Wampirka">
+
+<label for="cwPackDesc">Opis paczki</label>
+<input id="cwPackDesc" maxlength="120"
+value="Moja paczka stworzona w Kreatorze Texturki Wampirka">
+
+<label for="cwPackFormat">Format paczki (pack_format)</label>
+<input id="cwPackFormat" type="number" min="1" value="34">
+
+<p class="cw-hint">
+Wartość pack_format zależy od wersji Minecraft Java.
+</p>
+
+<button class="cw-btn primary" type="button" id="cwBuild">
+⬇️ STWÓRZ PACZKĘ ZIP
+</button>
+
+<div class="cw-status" id="cwBuildStatus">
+Zaznacz tekstury, które mają wejść do paczki.
+</div>
+</div>
+
+<div class="cw-panel">
+<h3>Wybierz tekstury do paczki</h3>
+<div class="cw-item-list" id="cwBuildList">
+<p class="cw-hint">Najpierw dodaj tekstury w zakładce Kreator.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
 </section>
 
 <section id="kontakt">
-  <h2>💌 KONTAKT</h2>
+<h2>💌 KONTAKT</h2>
+<p style="text-align:center;color:#c9b9c0">
+Masz pytania lub propozycje nowych teksturek?
+Napisz do mnie!<br><br>
+dc: wampirson<br>
+mc: vampiXX_
+</p>
 
-  <p style="text-align:center;color:#c9b9c0">
-    Masz pytania lub propozycje nowych teksturek?
-    Napisz do mnie!<br><br>
-    dc: wampirson<br>
-    mc: vampiXX_
-  </p>
-
-  <div style="text-align:center">
-    <a
-      class="discord-link"
-      href="https://discord.gg/zkNSqKMtH"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      💜 DOŁĄCZ DO SPOŁECZNOŚCI AIWO 
-    </a>
-  </div>
+<div style="text-align:center">
+<a class="discord-link"
+href="https://discord.gg/zkNSqKMtH"
+target="_blank" rel="noopener noreferrer">
+💜 DOŁĄCZ DO SPOŁECZNOŚCI AIWO
+</a>
+</div>
 </section>
 
 <footer>
-  <p>© 2026 TEXTURKI WAMPIRKA 🦇</p>
-  <p>
-    Strona fanowska Minecraft. Nie jest powiązana z Mojang ani Microsoft.
-  </p>
+<p>© 2026 TEXTURKI WAMPIRKA 🦇</p>
+<p>Strona fanowska Minecraft. Nie jest powiązana z Mojang ani Microsoft.</p>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- Firebase: wymagane do wspólnej biblioteki -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
 <script>
-function filterTextures() {
-  const search = document.getElementById("search")
-    .value.toLowerCase();
+function filterTextures(){
+const search=document.getElementById("search").value.toLowerCase();
+const cards=document.querySelectorAll(".card");
+let visible=0;
 
-  const cards = document.querySelectorAll(".card");
-  let visible = 0;
+cards.forEach(card=>{
+const show=card.dataset.name.toLowerCase().includes(search);
+card.style.display=show?"block":"none";
+if(show)visible++;
+});
 
-  cards.forEach(card => {
-    const name = card.dataset.name.toLowerCase();
-    const show = name.includes(search);
-
-    card.style.display = show ? "block" : "none";
-
-    if (show) visible++;
-  });
-
-  document.getElementById("empty").style.display =
-    visible === 0 ? "block" : "none";
+document.getElementById("empty").style.display=visible===0?"block":"none";
 }
+
+(() => {
+const $=id=>document.getElementById(id);
+const canvas=$('cwCanvas');
+if(!canvas)return;
+const ctx=canvas.getContext('2d');
+
+const palette=[
+'#17131d','#ffffff','#b8c2d1','#687386',
+'#d83c65','#ff8aaa','#6d2c91','#35a7a0',
+'#e4b84f','#8b542f','#3c8d45','#111111'
+];
+
+const itemLabels={
+diamond_sword:'Miecz diamentowy',
+netherite_sword:'Miecz netherytowy',
+iron_sword:'Miecz żelazny',
+golden_sword:'Miecz złoty',
+wooden_sword:'Miecz drewniany',
+trident:'Trójząb',
+bow:'Łuk',
+crossbow:'Kusza',
+diamond_pickaxe:'Kilof diamentowy',
+diamond_axe:'Siekiera diamentowa',
+diamond_helmet:'Hełm diamentowy',
+diamond_chestplate:'Napierśnik diamentowy',
+diamond_leggings:'Nogawice diamentowe',
+diamond_boots:'Buty diamentowe',
+apple:'Jabłko',
+ender_pearl:'Perła Endu'
+};
+
+let size=32;
+let pixels=[];
+let color='#d83c65';
+let erasing=false;
+let drawing=false;
+let history=[];
+let mine=[];
+let selectedForPack=new Set();
+
+const clonePixels=p=>p.map(row=>row.slice());
+
+function emptyPixels(){
+return Array.from({length:size},()=>Array(size).fill(null));
+}
+
+function draw(){
+const cell=canvas.width/size;
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let y=0;y<size;y++){
+for(let x=0;x<size;x++){
+if(pixels[y][x]){
+ctx.fillStyle=pixels[y][x];
+ctx.fillRect(x*cell,y*cell,cell,cell);
+}
+ctx.strokeStyle='rgba(100,65,80,.22)';
+ctx.lineWidth=.5;
+ctx.strokeRect(x*cell,y*cell,cell,cell);
+}
+}
+}
+
+function pushHistory(){
+history.push(clonePixels(pixels));
+if(history.length>30)history.shift();
+}
+
+function setPixel(e){
+const r=canvas.getBoundingClientRect();
+const x=Math.floor((e.clientX-r.left)/r.width*size);
+const y=Math.floor((e.clientY-r.top)/r.height*size);
+
+if(x<0||y<0||x>=size||y>=size)return;
+
+pixels[y][x]=erasing?null:color;
+draw();
+}
+
+canvas.addEventListener('pointerdown',e=>{
+drawing=true;
+pushHistory();
+canvas.setPointerCapture(e.pointerId);
+setPixel(e);
+});
+
+canvas.addEventListener('pointermove',e=>{
+if(drawing)setPixel(e);
+});
+
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
+
+function getPngBlob(){
+const c=document.createElement('canvas');
+c.width=size;
+c.height=size;
+const cctx=c.getContext('2d');
+const img=cctx.createImageData(size,size);
+
+for(let y=0;y<size;y++){
+for(let x=0;x<size;x++){
+const hex=pixels[y][x];
+if(!hex)continue;
+
+const i=(y*size+x)*4;
+img.data[i]=parseInt(hex.slice(1,3),16);
+img.data[i+1]=parseInt(hex.slice(3,5),16);
+img.data[i+2]=parseInt(hex.slice(5,7),16);
+img.data[i+3]=255;
+}
+}
+
+cctx.putImageData(img,0,0);
+return new Promise(resolve=>c.toBlob(resolve,'image/png'));
+}
+
+function downloadBlob(blob,name){
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download=name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function safeFile(s){
+return (s||'teksturka').toLowerCase()
+.replace(/[^a-z0-9_-]+/g,'-')
+.replace(/^-+|-+$/g,'')||'teksturka';
+}
+
+function status(id,msg,kind=''){
+const el=$(id);
+el.textContent=msg;
+el.className='cw-status '+kind;
+}
+
+function renderMine(){
+const root=$('cwMine');
+root.innerHTML='';
+
+if(!mine.length){
+root.innerHTML='<p class="cw-hint">Nie dodano jeszcze żadnej tekstury.</p>';
+renderBuildList();
+return;
+}
+
+mine.forEach(t=>{
+const card=document.createElement('div');
+card.className='cw-texture';
+
+const img=document.createElement('img');
+img.src=t.url;
+img.alt=t.name;
+
+const title=document.createElement('strong');
+title.textContent=t.name;
+
+const sub=document.createElement('small');
+sub.textContent=itemLabels[t.target]||t.target;
+
+const pub=document.createElement('button');
+pub.className='cw-btn';
+pub.textContent='Opublikuj';
+pub.onclick=()=>{
+window.cwPublishTexture=t;
+document.querySelector('[data-tab="community"]').click();
+};
+
+const check=document.createElement('label');
+check.style.display='flex';
+check.style.gap='6px';
+check.style.alignItems='center';
+check.textContent='Dołącz do ZIP ';
+
+const cb=document.createElement('input');
+cb.type='checkbox';
+cb.checked=selectedForPack.has(t.id);
+cb.onchange=()=>{
+cb.checked?selectedForPack.add(t.id):selectedForPack.delete(t.id);
+renderBuildList();
+};
+
+check.appendChild(cb);
+card.append(img,title,sub,check,pub);
+root.appendChild(card);
+});
+
+renderBuildList();
+}
+
+function renderBuildList(){
+const root=$('cwBuildList');
+root.innerHTML='';
+
+if(!mine.length){
+root.innerHTML='<p class="cw-hint">Brak tekstur — dodaj je w Kreatorze.</p>';
+return;
+}
+
+mine.forEach(t=>{
+const label=document.createElement('label');
+label.className='cw-item';
+
+const cb=document.createElement('input');
+cb.type='checkbox';
+cb.checked=selectedForPack.has(t.id);
+
+cb.onchange=()=>{
+cb.checked?selectedForPack.add(t.id):selectedForPack.delete(t.id);
+};
+
+const span=document.createElement('span');
+span.textContent=(itemLabels[t.target]||t.target)+' — '+t.name;
+
+label.append(cb,span);
+root.appendChild(label);
+});
+}
+
+function addTexture(name,target,blob){
+const url=URL.createObjectURL(blob);
+const id='t'+Date.now()+Math.random().toString(16).slice(2);
+
+mine.push({id,name,target,blob,url});
+selectedForPack.add(id);
+renderMine();
+
+status('cwStudioStatus','Dodano „'+name+'”. Możesz opublikować teksturę albo dodać ją do paczki ZIP.','ok');
+}
+
+palette.forEach(c=>{
+const b=document.createElement('button');
+b.type='button';
+b.className='cw-swatch';
+b.style.background=c;
+b.title=c;
+
+b.onclick=()=>{
+color=c;
+$('cwColor').value=c;
+document.querySelectorAll('.cw-swatch').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+};
+
+$('cwPalette').appendChild(b);
+});
+
+$('cwColor').addEventListener('input',e=>{
+color=e.target.value;
+});
+
+$('cwBrush').onclick=()=>erasing=false;
+$('cwEraser').onclick=()=>erasing=true;
+
+$('cwClear').onclick=()=>{
+pushHistory();
+pixels=emptyPixels();
+draw();
+};
+
+$('cwUndo').onclick=()=>{
+if(history.length){
+pixels=history.pop();
+draw();
+}
+};
+
+$('cwSize').onchange=()=>{
+size=Number($('cwSize').value);
+canvas.width=size;
+canvas.height=size;
+history=[];
+pixels=emptyPixels();
+draw();
+};
+
+$('cwUpload').onchange=async e=>{
+const f=e.target.files[0];
+if(!f)return;
+
+if(f.type!=='image/png'){
+status('cwStudioStatus','Wybierz plik PNG.','error');
+return;
+}
+
+const bmp=await createImageBitmap(f);
+pushHistory();
+pixels=emptyPixels();
+
+const temp=document.createElement('canvas');
+temp.width=size;
+temp.height=size;
+
+const tc=temp.getContext('2d');
+tc.clearRect(0,0,size,size);
+tc.drawImage(bmp,0,0,size,size);
+
+const data=tc.getImageData(0,0,size,size);
+
+for(let y=0;y<size;y++){
+for(let x=0;x<size;x++){
+const i=(y*size+x)*4;
+
+if(data.data[i+3]>0){
+pixels[y][x]='#'+[
+data.data[i],data.data[i+1],data.data[i+2]
+].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+}
+}
+
+draw();
+status('cwStudioStatus','Wczytano PNG. Kliknij Dodaj do moich tekstur.','ok');
+};
+
+$('cwPng').onclick=async()=>{
+const blob=await getPngBlob();
+downloadBlob(blob,safeFile($('cwName').value||$('cwTarget').value)+'.png');
+};
+
+$('cwSave').onclick=async()=>{
+const blob=await getPngBlob();
+const name=$('cwName').value.trim()||itemLabels[$('cwTarget').value];
+addTexture(name,$('cwTarget').value,blob);
+};
+
+document.querySelectorAll('.creator-tabs button').forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll('.creator-tabs button').forEach(b=>{
+b.classList.toggle('active',b===btn);
+});
+
+['studio','community','builder'].forEach(tab=>{
+$('tab-'+tab).classList.toggle('cw-hidden',tab!==btn.dataset.tab);
+});
+
+if(btn.dataset.tab==='builder')renderBuildList();
+};
+});
+
+/* KONFIGURACJA FIREBASE
+   Wklej tutaj dane swojego projektu Firebase.
+*/
+const firebaseConfig={
+apiKey:"WKLEJ_API_KEY",
+authDomain:"WKLEJ_PROJECT_ID.firebaseapp.com",
+projectId:"WKLEJ_PROJECT_ID",
+storageBucket:"WKLEJ_PROJECT_ID.firebasestorage.app",
+appId:"WKLEJ_APP_ID"
+};
+
+let db=null;
+let storage=null;
+let auth=null;
+let firebaseReady=false;
+
+function firebaseConfigured(){
+return firebaseConfig.apiKey!=='WKLEJ_API_KEY' &&
+firebaseConfig.projectId!=='WKLEJ_PROJECT_ID';
+}
+
+async function initFirebase(){
+if(!firebaseConfigured()){
+status('cwCommunityStatus',
+'Firebase nie jest jeszcze skonfigurowany. Uzupełnij firebaseConfig oraz włącz Authentication, Firestore i Storage.');
+return;
+}
+
+try{
+if(!window.firebase){
+status('cwCommunityStatus','Nie udało się załadować Firebase SDK.','error');
+return;
+}
+
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+
+auth=firebase.auth();
+db=firebase.firestore();
+storage=firebase.storage();
+
+await auth.signInAnonymously();
+
+firebaseReady=true;
+
+status('cwCommunityStatus','Połączono z biblioteką społeczności.','ok');
+loadCommunity();
+
+}catch(e){
+status('cwCommunityStatus','Błąd Firebase: '+e.message,'error');
+}
+}
+
+async function loadCommunity(){
+if(!firebaseReady)return;
+
+try{
+const snap=await db.collection('communityTextures')
+.orderBy('createdAt','desc').limit(60).get();
+
+const root=$('cwCommunityList');
+root.innerHTML='';
+
+if(snap.empty){
+root.innerHTML='<p class="cw-hint">Nie ma jeszcze opublikowanych tekstur.</p>';
+return;
+}
+
+snap.forEach(doc=>{
+const t=doc.data();
+const card=document.createElement('div');
+card.className='cw-texture';
+
+const img=document.createElement('img');
+img.src=t.imageUrl;
+img.alt=t.name||'Tekstura';
+
+const title=document.createElement('strong');
+title.textContent=t.name||'Bez nazwy';
+
+const sub=document.createElement('small');
+sub.textContent=(itemLabels[t.target]||t.target||'Tekstura')+' • '+(t.author||'Gracz');
+
+const add=document.createElement('button');
+add.className='cw-btn';
+add.textContent='＋ Dodaj do mojej paczki';
+
+add.onclick=async()=>{
+try{
+const response=await fetch(t.imageUrl);
+const blob=await response.blob();
+
+addTexture(t.name||'Tekstura',t.target,blob);
+document.querySelector('[data-tab="studio"]').click();
+
+}catch(e){
+alert('Nie udało się pobrać tekstury: '+e.message);
+}
+};
+
+card.append(img,title,sub,add);
+root.appendChild(card);
+});
+
+}catch(e){
+status('cwCommunityStatus','Nie udało się pobrać biblioteki: '+e.message,'error');
+}
+}
+
+$('cwPublish').onclick=async()=>{
+const t=window.cwPublishTexture||mine[mine.length-1];
+
+if(!t){
+status('cwCommunityStatus','Najpierw dodaj teksturę w zakładce Kreator.','error');
+return;
+}
+
+if(!firebaseReady){
+status('cwCommunityStatus','Najpierw skonfiguruj Firebase.','error');
+return;
+}
+
+try{
+status('cwCommunityStatus','Publikowanie tekstury…');
+
+const path='community/'+auth.currentUser.uid+'/'+Date.now()+'.png';
+const ref=storage.ref(path);
+
+await ref.put(t.blob,{contentType:'image/png'});
+
+const imageUrl=await ref.getDownloadURL();
+
+await db.collection('communityTextures').add({
+name:t.name,
+target:t.target,
+imageUrl:imageUrl,
+author:'Gracz',
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+status('cwCommunityStatus','Opublikowano teksturę!','ok');
+
+window.cwPublishTexture=null;
+loadCommunity();
+
+}catch(e){
+status('cwCommunityStatus','Błąd publikacji: '+e.message,'error');
+}
+};
+
+$('cwRefresh').onclick=loadCommunity;
+
+$('cwBuild').onclick=async()=>{
+if(!window.JSZip){
+status('cwBuildStatus','Nie załadowała się biblioteka ZIP.','error');
+return;
+}
+
+const chosen=mine.filter(t=>selectedForPack.has(t.id));
+
+if(!chosen.length){
+status('cwBuildStatus','Zaznacz przynajmniej jedną teksturę.','error');
+return;
+}
+
+const packName=$('cwPackName').value.trim()||'Texturki Wampirka';
+const packDesc=$('cwPackDesc').value.trim()||'Resource pack';
+const format=Math.max(1,Number($('cwPackFormat').value)||34);
+
+const zip=new JSZip();
+
+zip.file('pack.mcmeta',JSON.stringify({
+pack:{
+pack_format:format,
+description:packDesc
+}
+},null,2));
+
+zip.file('pack.png',await makePackIcon());
+
+const used=new Set();
+
+for(const t of chosen){
+const target=t.target;
+
+if(used.has(target)){
+status('cwBuildStatus','Masz więcej niż jedną teksturę dla: '+itemLabels[target]+'. Zostaw tylko jedną.','error');
+return;
+}
+
+used.add(target);
+
+zip.file(
+'assets/minecraft/textures/item/'+target+'.png',
+t.blob
+);
+}
+
+try{
+status('cwBuildStatus','Generowanie paczki ZIP…');
+
+const blob=await zip.generateAsync({type:'blob'});
+
+downloadBlob(blob,safeFile(packName)+'.zip');
+
+status('cwBuildStatus',
+'Gotowe! Paczka ZIP została pobrana. W Minecraft: Opcje → Paczki zasobów → Otwórz folder paczek.',
+'ok');
+
+}catch(e){
+status('cwBuildStatus','Nie udało się utworzyć ZIP: '+e.message,'error');
+}
+};
+
+async function makePackIcon(){
+const c=document.createElement('canvas');
+c.width=64;
+c.height=64;
+
+const x=c.getContext('2d');
+
+x.fillStyle='#190d13';
+x.fillRect(0,0,64,64);
+
+x.fillStyle='#e52c59';
+x.font='bold 42px Arial';
+x.textAlign='center';
+x.fillText('W',32,48);
+
+return new Promise(resolve=>c.toBlob(resolve,'image/png'));
+}
+
+/* Początkowy wzór miecza */
+pixels=emptyPixels();
+
+const mid=Math.floor(size/2);
+
+for(let y=3;y<21;y++){
+for(let x=mid-1;x<=mid+1;x++){
+pixels[y][x]='#b8c2d1';
+}
+pixels[y][mid-1]='#ffffff';
+}
+
+for(let x=mid-6;x<=mid+6;x++){
+pixels[21][x]='#e4b84f';
+}
+
+for(let y=22;y<29;y++){
+pixels[y][mid]='#8b542f';
+}
+
+draw();
+initFirebase();
+
+})();
 </script>
 
 </body>
